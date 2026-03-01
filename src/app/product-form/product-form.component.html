@@ -1,0 +1,31 @@
+<div>
+    <h1>Product Entry</h1>
+    <div class="product-details">
+        <div class="product-input">
+            <label class="mb-2 font-bold block" for="integeronly">Product Name</label>
+            <p-floatlabel variant="on">
+                <input pInputText id="on_label"  [(ngModel)]="productName" autocomplete="off" />
+                <label for="on_label">Enter Product</label>
+            </p-floatlabel>
+        </div>
+        <div class="product-input">
+            <label class="mb-2 font-bold block" for="integeronly">Price</label>
+            <p-floatlabel variant="on">
+                <input pInputText id="on_label"  [(ngModel)]="productPrice" autocomplete="off" />
+                <label for="on_label">Enter Price</label>
+            </p-floatlabel>
+        </div>
+        <div class="product-input">
+            <label class="mb-2 font-bold block">Description</label>
+            <p-floatlabel variant="on">
+            <textarea pTextarea id="on_label"  [(ngModel)]="productDescription" rows="5" cols="30" style="resize: none" class="h-full"></textarea>
+            <label for="on_label">On Label</label>
+            </p-floatlabel>
+        </div>
+    </div>
+    <div class="button-class">
+        <p-button label="Submit" (onClick)="onSubmit()"/>
+        <p-button label="Clear All" severity="secondary" />
+
+    </div>
+</div>

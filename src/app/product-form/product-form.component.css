@@ -1,0 +1,16 @@
+.product-input{
+    display: flex;
+    flex-direction: row;
+    gap:1rem;
+    align-items: center;
+}
+.product-details{
+    display: flex;
+    flex-direction: column;
+    gap:1rem;
+    align-items: flex-start;
+}
+.button-class{
+    display: flex;
+    gap:1rem
+}

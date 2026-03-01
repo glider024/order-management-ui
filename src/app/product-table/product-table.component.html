@@ -1,0 +1,61 @@
+<h1>Product Table</h1>
+
+<div class="card">
+    <p-table [columns]="cols" [value]="products" [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template #header let-columns>
+            <tr>
+                @for (col of columns; track col) {
+                    <th>{{ col.header }}</th>
+                }
+                <th style="width: 150px; text-align: center;">Action</th>
+            </tr>
+        </ng-template>
+        <ng-template #body let-rowData let-columns="columns">
+            <tr>
+              @for (col of columns; track col) {
+                  <td>
+                      {{ rowData[col.field] }}
+                  </td>
+              }
+              <td style="width: 150px; text-align: center; white-space: nowrap;">
+                  <p-button icon="pi pi-pencil" [rounded]="true" severity="info" (onClick)="onEdit(rowData)" />
+                  <p-button icon="pi pi-trash" [rounded]="true" severity="danger" (onClick)="onDelete(rowData._id)" />
+              </td>
+
+            </tr>
+        </ng-template>
+
+    </p-table>
+    <div>
+      <p-button label="Insert Product" (onClick)="onCreate()"></p-button>
+    </div>
+</div>
+
+
+<div class="currency-section">
+  <h2>Currency Exchange Rates</h2>
+
+  <div class="search-bar">
+    <p-select [options]="currencies" [(ngModel)]="selectedBase" placeholder="Select Currency" />
+    <p-button label="Get Rates" (onClick)="fetchRates()" />
+  </div>
+
+  @if (ratesLoading) {
+    <p>Loading exchange rates...</p>
+  }
+
+  @if (currencyData && !ratesLoading) {
+    <div class="rates-card">
+      <p class="rates-info">Base: <strong>{{ currencyData.base }}</strong> | Date: {{ currencyData.date }}</p>
+      <div class="rates-grid">
+        @for (entry of getRateEntries(); track entry.currency) {
+          <div class="rate-item">
+            <span class="currency-code">{{ entry.currency }}</span>
+            <span class="rate-value">{{ entry.rate.toFixed(4) }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
